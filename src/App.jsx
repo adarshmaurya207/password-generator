@@ -1,11 +1,12 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 function App() {
   const [length, setLength] = useState(9);
+  const [counter,setCounter]=useState(0);
   const [password, setPassword] = useState('')
   const [allowedNumber, setAllowedNumber] = useState(false);
   const [allowedcharacter, setAllowedCharacter] = useState(false);
   const passwordRef = useRef(null)
-  const generatePassword = () => {
+  const generatePassword = useCallback(() => {
     let pass = '';
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     if (allowedNumber) str += "0123456789";
@@ -15,8 +16,9 @@ function App() {
       pass += char;
     }
     setPassword(pass)
-  }
-  useEffect(generatePassword, [length, allowedNumber, allowedcharacter])
+  })
+ 
+  useEffect(generatePassword, [length, allowedNumber,counter, allowedcharacter])
   const copyText = () => {
     passwordRef.current?.select()
     window.navigator.clipboard.writeText(password)
@@ -58,6 +60,9 @@ function App() {
             onChange={() => { setAllowedCharacter((prev) => !prev) }}
             id="" />
           <label htmlFor="character">Character</label>
+          <br></br>
+          <button style={{ backgroundColor: "#7e357eff", fontSize: '20px', color: "white", cursor: "pointer", borderRadius: "20px 20px 20px 20px", marginLeft: '0px' }}
+            onClick={()=>setCounter(counter+1)}>Regenerate</button>
         </div>
 
 
